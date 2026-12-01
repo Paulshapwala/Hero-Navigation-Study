@@ -1,0 +1,40 @@
+newmtl body
+Kd 0.78 0.8 0.83
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl pcb
+Kd 0.08 0.48 0.26
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl wheel
+Kd 0.88 0.88 0.82
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl tyre
+Kd 0.09 0.1 0.12
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl housing
+Kd 0.12 0.15 0.2
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl emitter
+Kd 0.1 0.35 0.95
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl receiver
+Kd 0.22 0.04 0.09
+Ka 0.1 0.1 0.1
+d 1
+
+newmtl caster
+Kd 0.6 0.62 0.66
+Ka 0.1 0.1 0.1
+d 1
+

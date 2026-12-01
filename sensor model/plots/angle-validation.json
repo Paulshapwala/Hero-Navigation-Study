@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "zero_angle_sample_checks": 31,
+  "distance_angle_checks": 186,
+  "invalid_angle_checks": 4,
+  "invalid_distance_at_grazing_checks": 3,
+  "example_8_26_mm": {
+    "0": 0.4623016685520362,
+    "30": 0.4003649891779969,
+    "60": 0.23115083427601815,
+    "90": 0.0
+  },
+  "scope": "Numerical implementation checks; angular law is provisional and physically unvalidated."
+}

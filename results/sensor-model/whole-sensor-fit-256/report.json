@@ -1,0 +1,85 @@
+{
+  "model": "whole-sensor single-origin weighted signal aggregation",
+  "n_rays": 256,
+  "cone_half_angle_deg": 33.26279591812999,
+  "angular_weight_half_angle_deg": 16.0,
+  "angular_note": "Chosen effective whole-sensor parameters; not independently calibrated field of view.",
+  "pose": "optical midpoint origin, +X outward; no separate emitter/receiver tilt or incidence multiplier",
+  "output_rule": "sum(w_j*h(hit_distance_j)); missed/beyond-range rays contribute zero without renormalization",
+  "range_mm": [
+    0.1589403973509933,
+    15.523178807947021
+  ],
+  "kernel_knots": 81,
+  "fit": "nonnegative least squares; prior and curvature penalties on deviation from digitized response",
+  "selected_regularization": 0.1,
+  "selection_heldout_indices": [
+    2,
+    7,
+    12,
+    17,
+    22,
+    27
+  ],
+  "heldout_rmse_before_final_refit": 0.009293004493055224,
+  "candidates": [
+    {
+      "regularization": 1e-05,
+      "heldout_rmse": 0.056909514843658374
+    },
+    {
+      "regularization": 0.0001,
+      "heldout_rmse": 0.048764528269579846
+    },
+    {
+      "regularization": 0.001,
+      "heldout_rmse": 0.024093962978595646
+    },
+    {
+      "regularization": 0.01,
+      "heldout_rmse": 0.010664579770546707
+    },
+    {
+      "regularization": 0.1,
+      "heldout_rmse": 0.009293004493055224
+    },
+    {
+      "regularization": 1.0,
+      "heldout_rmse": 0.01624175243916822
+    }
+  ],
+  "final_refit": "uses all 31 digitized samples after regularization selection",
+  "sample_rmse": 0.037834005142069145,
+  "dense_reference_rmse_before": 0.03877314617037466,
+  "dense_reference_rmse_after": 0.0264631866871787,
+  "dense_1_to_12mm_rmse_after": 0.006036407729127232,
+  "max_kernel_value": 0.9978969690119162,
+  "endpoint": {
+    "wall_distance_mm": 15.523178807947021,
+    "reference": 0.1937782805429864,
+    "prediction": 0.0,
+    "reason": "all finite off-axis rays exceed the hard slant-distance cutoff; no table fit can recover this endpoint"
+  },
+  "at_8_26": {
+    "reference": 0.4623016685520362,
+    "full": 0.4557407810030908,
+    "half_visible": 0.231475050105958,
+    "empty": 0.0
+  },
+  "checks_passed": [
+    "unit rays",
+    "fixed normalized weights",
+    "matrix vs direct signal agreement",
+    "misses zero",
+    "partial scene loses contributions",
+    "too-close explicitly unsupported",
+    "nonnegative fitted kernel"
+  ],
+  "limitations": [
+    "analytic facing wall only, not Genesis or physical validation",
+    "held-out samples come from the same digitized curve",
+    "per-ray kernel is a fitted numerical function, not a measured TCRT5000 property",
+    "finite-range endpoint is structurally incompatible with nonzero datasheet endpoint",
+    "tilted walls and multi-distance scenes need subsequent testing"
+  ]
+}

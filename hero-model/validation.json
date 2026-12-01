@@ -1,0 +1,71 @@
+{
+  "static": {
+    "passed": true,
+    "links": 11,
+    "joints": 10,
+    "continuous_wheel_joints": 2,
+    "fixed_optical_sensor_frames": 8,
+    "meshes": {
+      "body.obj": {
+        "vertices": 17884,
+        "triangles": 35880
+      },
+      "wheel.obj": {
+        "vertices": 13724,
+        "triangles": 27448
+      },
+      "sensor_housing.obj": {
+        "vertices": 512,
+        "triangles": 1012
+      }
+    },
+    "all_mesh_and_material_references_resolve": true,
+    "sensor_positions_and_X_directions_match_FreeCAD": true,
+    "tree_connected_and_acyclic": true,
+    "all_inertias_positive_definite": true,
+    "all_collision_dimensions_positive": true,
+    "units_checked_metres": true,
+    "visual_envelope_base_link_m": {
+      "min": [
+        -0.036061000824,
+        -0.03730000000010771,
+        -0.025
+      ],
+      "max": [
+        0.034315211000000005,
+        0.03730000000010772,
+        0.0513050033569
+      ],
+      "size": [
+        0.070376211824,
+        0.07460000000021544,
+        0.07630500335689999
+      ]
+    },
+    "nominal_floor_base_link_z_m": -0.025,
+    "note": "Static validation; physics smoke test is recorded separately if available."
+  },
+  "physics": {
+    "passed": true,
+    "reader": "PyBullet",
+    "joints_loaded": 10,
+    "fixed_sensor_frames_verified": [
+      "sensor_p6",
+      "sensor_p7",
+      "sensor_p5",
+      "sensor_p3",
+      "sensor_p0",
+      "sensor_p1",
+      "sensor_p2",
+      "sensor_p4"
+    ],
+    "ground_contacts_after_settling": 6,
+    "settled_axle_height_m": 0.025970524968348778,
+    "settled_roll_pitch_rad": [
+      2.9189151176559663e-06,
+      -0.03996620859847414
+    ],
+    "equal_wheel_speed_drive_distance_m": 0.10126767695165777,
+    "note": "Import, transforms and short motion smoke test only; physical dimensions, masses, friction and IR response remain uncalibrated."
+  }
+}

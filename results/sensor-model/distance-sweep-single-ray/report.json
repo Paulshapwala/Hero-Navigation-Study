@@ -1,0 +1,69 @@
+{
+  "n_rays": 1,
+  "ray_selection": "Exactly on transmitter optical axis; not a representative replacement for full-cone quadrature",
+  "units": "mm",
+  "origin": [
+    0.0,
+    -1.35,
+    0.0
+  ],
+  "receiver": [
+    0.0,
+    1.35,
+    0.0
+  ],
+  "ray_direction": [
+    0.9723699203976766,
+    0.2334453638559054,
+    0.0
+  ],
+  "alpha_deg": 0,
+  "q": 1,
+  "emission": 1,
+  "incidence_deg": 13.5,
+  "visibility": 1,
+  "wall_distance": "sensor-midpoint axial separation",
+  "lookup_distance": "transmitter-to-hit Euclidean path",
+  "threshold": 0.05,
+  "distance_domain_mm": [
+    0.1589403973509933,
+    15.523178807947021
+  ],
+  "C": 1,
+  "geometry": "analytic infinite wall, not Genesis",
+  "positions": 631,
+  "reference_peak": {
+    "wall_distance_mm": 2.3841059602649004,
+    "reference": 0.9970588235294119,
+    "transmitter_path_mm": 2.4518507928442057,
+    "path_distance_only": 0.9954470373341164,
+    "beta_deg": 28.24639983983198,
+    "receiver_sensitivity": 0.5409210268347168,
+    "receiver_accepted": true,
+    "range_accepted": true,
+    "full_signal": 0.5235805897376086
+  },
+  "full_peak": {
+    "wall_distance_mm": 4.17924944812362,
+    "reference": 0.8653655522037875,
+    "transmitter_path_mm": 4.298003630567269,
+    "path_distance_only": 0.8555893410149051,
+    "beta_deg": 8.595689514853332,
+    "receiver_sensitivity": 0.9446845572245193,
+    "receiver_accepted": true,
+    "range_accepted": true,
+    "full_signal": 0.7859296933392121
+  },
+  "at_8_26": {
+    "wall_distance_mm": 8.26,
+    "reference": 0.4623016685520362,
+    "transmitter_path_mm": 8.494709499674622,
+    "path_distance_only": 0.4447113996150245,
+    "beta_deg": 8.539287835342432,
+    "receiver_sensitivity": 0.945387964693354,
+    "receiver_accepted": true,
+    "range_accepted": true,
+    "full_signal": 0.40880843413020046
+  },
+  "interpretation": "Evaluating f(d) alone reproduces the interpolated reference by definition. Full ray includes receiver, incidence, and path-distance/cutoff effects."
+}

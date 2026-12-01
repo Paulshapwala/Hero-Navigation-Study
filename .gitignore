@@ -1,0 +1,15 @@
+# Local project documentation
+/docs/
+
+# Python environment and generated caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local upstream checkout and editor state
+/hero_common/
+/.vscode/
+
+# Regenerable exploratory per-ray dump
+/results/sensor-model/distance-sweep-256/per-ray.csv

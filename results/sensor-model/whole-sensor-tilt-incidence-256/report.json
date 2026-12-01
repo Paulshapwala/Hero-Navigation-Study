@@ -1,0 +1,332 @@
+{
+  "scene": "analytic infinite opaque plane; no other geometry, no Genesis",
+  "model": "frozen single-origin whole-sensor fitted table; no E/D multipliers and no reference ratio",
+  "incidence_enabled": true,
+  "incidence_rule": "max(0,dot(plane_normal_toward_wall,ray_direction))",
+  "incidence_status": "Chosen diffuse-surface approximation; not measured TCRT5000 angular response.",
+  "n_rays": 256,
+  "comparison_n_rays": 2048,
+  "comparison_note": "same fitted table; denser angular quadrature only, no refit",
+  "distances_mm": [
+    1.0,
+    2.3841059602649004,
+    5.0,
+    8.26,
+    12.0
+  ],
+  "tilt_degrees": [
+    -75,
+    75
+  ],
+  "tilt_step_degrees": 0.5,
+  "axes": [
+    "Z",
+    "Y"
+  ],
+  "distance_definition": "wall rotates about (d,0,0); central ray still hits at d; perpendicular plane distance is d*cos(tilt)",
+  "intersection": "t_j = d*cos(tilt) / dot(normal, ray_direction); nonpositive denominator is a miss",
+  "range_mm": [
+    0.1589403973509933,
+    15.523178807947021
+  ],
+  "summaries": [
+    {
+      "distance_mm": 1.0,
+      "at_degrees": [
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 1.0,
+          "tilt_deg": 0.0,
+          "signal_256": 0.8184912755040261,
+          "signal_2048": 0.8184915831101032,
+          "difference": -3.0760607705460075e-07,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 1.0,
+          "tilt_deg": 30.0,
+          "signal_256": 0.7057067504453506,
+          "signal_2048": 0.7057163629231121,
+          "difference": -9.612477761544724e-06,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 1.0,
+          "tilt_deg": 60.0,
+          "signal_256": 0.3927158085394306,
+          "signal_2048": 0.3927902002022251,
+          "difference": -7.439166279449294e-05,
+          "valid_rays": 245,
+          "miss_or_away_rays": 5,
+          "beyond_range_rays": 6,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 1.0,
+          "tilt_deg": 75.0,
+          "signal_256": 0.18831502330225175,
+          "signal_2048": 0.18828955518599294,
+          "difference": 2.546811625880885e-05,
+          "valid_rays": 191,
+          "miss_or_away_rays": 60,
+          "beyond_range_rays": 5,
+          "too_close_rays": 0
+        }
+      ],
+      "max_256_vs_2048_absolute_difference": 0.00016818016659164714,
+      "max_opposite_tilt_difference": 0.0001773864293310723,
+      "max_Z_vs_Y_difference": 0.00018439830287292347,
+      "max_adjacent_half_degree_signal_step": 0.006957039627041944
+    },
+    {
+      "distance_mm": 2.3841059602649004,
+      "at_degrees": [
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 2.3841059602649004,
+          "tilt_deg": 0.0,
+          "signal_256": 0.9961713513204573,
+          "signal_2048": 0.996171951321266,
+          "difference": -6.000008087037045e-07,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 2.3841059602649004,
+          "tilt_deg": 30.0,
+          "signal_256": 0.857183070972535,
+          "signal_2048": 0.8572165119815505,
+          "difference": -3.3441009015477974e-05,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 2.3841059602649004,
+          "tilt_deg": 60.0,
+          "signal_256": 0.47514117964713776,
+          "signal_2048": 0.475249402318683,
+          "difference": -0.000108222671545255,
+          "valid_rays": 237,
+          "miss_or_away_rays": 5,
+          "beyond_range_rays": 14,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 2.3841059602649004,
+          "tilt_deg": 75.0,
+          "signal_256": 0.24301559815780932,
+          "signal_2048": 0.24281078753766128,
+          "difference": 0.00020481062014804374,
+          "valid_rays": 189,
+          "miss_or_away_rays": 60,
+          "beyond_range_rays": 7,
+          "too_close_rays": 0
+        }
+      ],
+      "max_256_vs_2048_absolute_difference": 0.0003732315798048169,
+      "max_opposite_tilt_difference": 0.0002554280278050103,
+      "max_Z_vs_Y_difference": 0.000564769022233319,
+      "max_adjacent_half_degree_signal_step": 0.007971898841396707
+    },
+    {
+      "distance_mm": 5.0,
+      "at_degrees": [
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 5.0,
+          "tilt_deg": 0.0,
+          "signal_256": 0.7791182408078896,
+          "signal_2048": 0.7791191327001324,
+          "difference": -8.918922428380327e-07,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 5.0,
+          "tilt_deg": 30.0,
+          "signal_256": 0.6743996422216482,
+          "signal_2048": 0.6744357061228848,
+          "difference": -3.606390123667147e-05,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 5.0,
+          "tilt_deg": 60.0,
+          "signal_256": 0.39819796411986164,
+          "signal_2048": 0.39835456939311514,
+          "difference": -0.00015660527325350726,
+          "valid_rays": 218,
+          "miss_or_away_rays": 5,
+          "beyond_range_rays": 33,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 5.0,
+          "tilt_deg": 75.0,
+          "signal_256": 0.23554326948081455,
+          "signal_2048": 0.2355834622743883,
+          "difference": -4.019279357375671e-05,
+          "valid_rays": 175,
+          "miss_or_away_rays": 60,
+          "beyond_range_rays": 21,
+          "too_close_rays": 0
+        }
+      ],
+      "max_256_vs_2048_absolute_difference": 0.0006660361133254966,
+      "max_opposite_tilt_difference": 0.0005790590378699223,
+      "max_Z_vs_Y_difference": 0.0007992583647362106,
+      "max_adjacent_half_degree_signal_step": 0.006030077699217373
+    },
+    {
+      "distance_mm": 8.26,
+      "at_degrees": [
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 8.26,
+          "tilt_deg": 0.0,
+          "signal_256": 0.4601353700109576,
+          "signal_2048": 0.4601360839984413,
+          "difference": -7.139874836914473e-07,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 8.26,
+          "tilt_deg": 30.0,
+          "signal_256": 0.40658201180847714,
+          "signal_2048": 0.406641334181435,
+          "difference": -5.932237295785958e-05,
+          "valid_rays": 255,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 1,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 8.26,
+          "tilt_deg": 60.0,
+          "signal_256": 0.2621318104300874,
+          "signal_2048": 0.2628327250653351,
+          "difference": -0.0007009146352477402,
+          "valid_rays": 190,
+          "miss_or_away_rays": 5,
+          "beyond_range_rays": 61,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 8.26,
+          "tilt_deg": 75.0,
+          "signal_256": 0.18355511409762224,
+          "signal_2048": 0.18378311368477857,
+          "difference": -0.00022799958715633006,
+          "valid_rays": 160,
+          "miss_or_away_rays": 60,
+          "beyond_range_rays": 36,
+          "too_close_rays": 0
+        }
+      ],
+      "max_256_vs_2048_absolute_difference": 0.0017514429276730414,
+      "max_opposite_tilt_difference": 0.0017773655141242184,
+      "max_Z_vs_Y_difference": 0.0020741764040131394,
+      "max_adjacent_half_degree_signal_step": 0.0040593354833031725
+    },
+    {
+      "distance_mm": 12.0,
+      "at_degrees": [
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 12.0,
+          "tilt_deg": 0.0,
+          "signal_256": 0.26169769680442756,
+          "signal_2048": 0.2616981294573062,
+          "difference": -4.3265287863469837e-07,
+          "valid_rays": 256,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 0,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 12.0,
+          "tilt_deg": 30.0,
+          "signal_256": 0.22790237212964692,
+          "signal_2048": 0.22766686589806645,
+          "difference": 0.00023550623158047346,
+          "valid_rays": 198,
+          "miss_or_away_rays": 0,
+          "beyond_range_rays": 58,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 12.0,
+          "tilt_deg": 60.0,
+          "signal_256": 0.15641883722057315,
+          "signal_2048": 0.15734837838785015,
+          "difference": -0.0009295411672770038,
+          "valid_rays": 155,
+          "miss_or_away_rays": 5,
+          "beyond_range_rays": 96,
+          "too_close_rays": 0
+        },
+        {
+          "tilt_axis": "Z",
+          "central_distance_mm": 12.0,
+          "tilt_deg": 75.0,
+          "signal_256": 0.1292472861892099,
+          "signal_2048": 0.12990776792472977,
+          "difference": -0.0006604817355198855,
+          "valid_rays": 139,
+          "miss_or_away_rays": 60,
+          "beyond_range_rays": 57,
+          "too_close_rays": 0
+        }
+      ],
+      "max_256_vs_2048_absolute_difference": 0.0041315313655885255,
+      "max_opposite_tilt_difference": 0.006201253685280211,
+      "max_Z_vs_Y_difference": 0.005359149949197867,
+      "max_adjacent_half_degree_signal_step": 0.0038224275918811446
+    }
+  ],
+  "checks_passed": [
+    "ray-plane intersections",
+    "unit plane normals",
+    "finite nonnegative signals",
+    "no below-minimum hits in tested configurations",
+    "independent interpolation agrees with signal API"
+  ],
+  "interpretation": [
+    "tilt changes ray distances and which rays remain in range",
+    "nonmonotonic signal is possible because h is nonmonotonic and a tilted wall can bring some parts closer",
+    "positive/negative tilt and Y/Z sweeps should agree approximately for rotational symmetry; deviations quantify finite sampling",
+    "no physical angular-response measurements are available for comparison"
+  ]
+}

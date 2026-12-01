@@ -1,0 +1,20 @@
+{
+  "model_id": "hero-ir-v1-cosine-20261201",
+  "status": "initial provisional baseline; no physical validation",
+  "n_rays": 256,
+  "range_mm": [
+    0.1589403973509933,
+    15.523178807947021
+  ],
+  "cone_half_angle_deg": 33.26279591812999,
+  "incidence": "max(0,cos(theta))",
+  "signal": "sum(fixed_normalized_weight * fitted_lookup(path_distance) * incidence)",
+  "too_close": "unsupported; relative_signal=null",
+  "miss": "zero contribution; do not renormalize",
+  "units": "ray lengths in metres at runtime; fitted lookup in millimetres",
+  "sha256": {
+    "per-ray-response.csv": "81a8837c05b66b7df0ec40286e71ab41ec2554ece269a966f8d2ad6746de0eec",
+    "rays.csv": "2f32de5082c8ecc6d3d6f499b0a091a57ba28213b4fb8ca450c19d72ff2dd26c",
+    "report.json": "c760aac61edb084320f4fdb27ad3bc12bd244c12f4d5a29063976982537da636"
+  }
+}

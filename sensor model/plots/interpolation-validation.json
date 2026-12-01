@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "sample_points": 31,
+  "segments": 30,
+  "interior_linear_checks": 90,
+  "invalid_input_checks": 6,
+  "numpy_reference_checks": 1500,
+  "domain_mm": [
+    0.1589403973509933,
+    15.523178807947021
+  ],
+  "example_8_26_mm": 0.4623016685520362,
+  "scope": "Interpolation correctness only; no physical sensor validation."
+}

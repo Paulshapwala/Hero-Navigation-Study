@@ -1,0 +1,236 @@
+{
+  "model_id": "hero-ir-v1-cosine-20261201",
+  "genesis_version": "1.4.5",
+  "passed": true,
+  "cases": [
+    {
+      "case": "empty_scene_all_eight",
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P6",
+      "signal": 0.4601353327724912,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P7",
+      "signal": 0.46013551333161373,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P5",
+      "signal": 0.46013533277249113,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P3",
+      "signal": 0.46013536534022026,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P0",
+      "signal": 0.4601353327724913,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P1",
+      "signal": 0.46013553272667496,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P2",
+      "signal": 0.4601353327724912,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "facing_wall_P4",
+      "signal": 0.4601355820633283,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 1.0,
+      "tilt_deg": 0.0,
+      "signal": 0.8184919104229216,
+      "expected": 0.8184912755040261,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 1.0,
+      "tilt_deg": 30.0,
+      "signal": 0.7057063555087253,
+      "expected": 0.7057067504453505,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 1.0,
+      "tilt_deg": 60.0,
+      "signal": 0.3927154678116134,
+      "expected": 0.39271580853943056,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 2.3841059602649004,
+      "tilt_deg": 0.0,
+      "signal": 0.9961713509509961,
+      "expected": 0.9961713513204574,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 2.3841059602649004,
+      "tilt_deg": 30.0,
+      "signal": 0.8571830617862619,
+      "expected": 0.857183070972535,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 2.3841059602649004,
+      "tilt_deg": 60.0,
+      "signal": 0.47514117093676744,
+      "expected": 0.47514117964713776,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 5.0,
+      "tilt_deg": 0.0,
+      "signal": 0.7791178982403122,
+      "expected": 0.7791182408078896,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 5.0,
+      "tilt_deg": 30.0,
+      "signal": 0.674399707909185,
+      "expected": 0.674399642221648,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 5.0,
+      "tilt_deg": 60.0,
+      "signal": 0.39819788083544605,
+      "expected": 0.3981979641198615,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 8.26,
+      "tilt_deg": 0.0,
+      "signal": 0.4601353327724912,
+      "expected": 0.46013537001095767,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 8.26,
+      "tilt_deg": 30.0,
+      "signal": 0.40658195958221693,
+      "expected": 0.4065820118084772,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 8.26,
+      "tilt_deg": 60.0,
+      "signal": 0.2621316950473013,
+      "expected": 0.2621318104300874,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 12.0,
+      "tilt_deg": 0.0,
+      "signal": 0.2616976235512269,
+      "expected": 0.2616976968044275,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 12.0,
+      "tilt_deg": 30.0,
+      "signal": 0.2279023946468847,
+      "expected": 0.2279023721296469,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 12.0,
+      "tilt_deg": 60.0,
+      "signal": 0.15641882370850724,
+      "expected": 0.15641883722057318,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 14.0,
+      "tilt_deg": 0.0,
+      "signal": 0.21316118776046417,
+      "expected": 0.2131609684213811,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 14.0,
+      "tilt_deg": 30.0,
+      "signal": 0.16018666024829253,
+      "expected": 0.16018671074931823,
+      "passed": true
+    },
+    {
+      "case": "P6_wall_sweep",
+      "distance_mm": 14.0,
+      "tilt_deg": 60.0,
+      "signal": 0.11811149475308456,
+      "expected": 0.11811149375823349,
+      "passed": true
+    },
+    {
+      "case": "half_wall",
+      "signal": 0.22768107847423852,
+      "expected": 0.2276810968902729,
+      "passed": true
+    },
+    {
+      "case": "beyond_range",
+      "passed": true
+    },
+    {
+      "case": "too_close_unsupported",
+      "passed": true
+    },
+    {
+      "case": "foreground_reflecting_blocker",
+      "blocker_rays": 186,
+      "wall_rays": 70,
+      "signal": 0.83794783703705,
+      "passed": true
+    },
+    {
+      "case": "translated_rotated_robot_P7",
+      "signal": 0.406581911577077,
+      "expected": 0.4065820118084772,
+      "passed": true
+    }
+  ],
+  "n_sensors": 8,
+  "rays_per_sensor": 256,
+  "ray_backend": "CPU trimesh ray queries over live Genesis collision triangles",
+  "optical_self_exclusion": "own robot only; physics collision geometry remains enabled",
+  "sampling": "on demand after scene steps; demo dt=0.01s, no firmware timing scheduler",
+  "limitation": "single unbatched rigid scene; fixed robot bench, no driving/controller or physical validation"
+}

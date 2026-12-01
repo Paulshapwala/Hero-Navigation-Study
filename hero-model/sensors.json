@@ -1,0 +1,897 @@
+{
+  "schema_version": 1,
+  "model": "HeRo provisional FreeCAD assembly",
+  "status": "PROVISIONAL geometry and mounting assumptions; not physical calibration",
+  "units": {
+    "length": "metres",
+    "angle": "radians",
+    "mass": "kilograms",
+    "inertia": "kg*m^2",
+    "preserved_CAD_parameters": "millimetres/degrees as explicitly tagged"
+  },
+  "frames": {
+    "base_link": "Axle midpoint; +X forward candidate, +Y left, +Z up",
+    "sensor_frames": "One fixed optical-face midpoint frame per sensor; +X is sensing direction. These are range-sensor frames, not camera optical-axis conventions.",
+    "floor_origin_in_base_link_m": [
+      0,
+      0,
+      -0.025
+    ],
+    "nominal_spawn_base_link_xyz_m": [
+      0,
+      0,
+      0.025
+    ]
+  },
+  "parameters_from_FreeCAD": {
+    "TyreRadius": {
+      "value": 25.0,
+      "unit": "mm"
+    },
+    "TyreWidth": {
+      "value": 8.0,
+      "unit": "mm"
+    },
+    "WheelSeparation": {
+      "value": 64.6,
+      "unit": "mm"
+    },
+    "PCBHeight": {
+      "value": 57.6,
+      "unit": "mm"
+    },
+    "PCBThickness": {
+      "value": 1.6,
+      "unit": "mm"
+    },
+    "PCBX": {
+      "value": 0.0,
+      "unit": "mm"
+    },
+    "PCBY": {
+      "value": 0.0,
+      "unit": "mm"
+    },
+    "PCBYaw": {
+      "value": 0.0,
+      "unit": "deg"
+    },
+    "PCBPitch": {
+      "value": 0.0,
+      "unit": "deg"
+    },
+    "PCBRoll": {
+      "value": 0.0,
+      "unit": "deg"
+    },
+    "SensorDepth": {
+      "value": 7.0,
+      "unit": "mm"
+    },
+    "SensorWidth": {
+      "value": 10.2,
+      "unit": "mm"
+    },
+    "SensorHeight": {
+      "value": 5.8,
+      "unit": "mm"
+    },
+    "CasterX": {
+      "value": 25.0,
+      "unit": "mm"
+    }
+  },
+  "per_sensor_parameters_from_FreeCAD": {
+    "P6": {
+      "AnchorX": {
+        "value": 26.195211,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": -0.238693,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P7": {
+      "AnchorX": {
+        "value": 18.857636,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": 18.098745,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": 45.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P5": {
+      "AnchorX": {
+        "value": 0.056242,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": 26.061801,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": 90.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P3": {
+      "AnchorX": {
+        "value": -18.386214,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": 18.416023,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": 135.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P0": {
+      "AnchorX": {
+        "value": -26.033539,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": -0.016224,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": 180.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P1": {
+      "AnchorX": {
+        "value": -18.730586,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": -18.242545,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": -135.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P2": {
+      "AnchorX": {
+        "value": -0.096258,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": -26.370711,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": -90.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    },
+    "P4": {
+      "AnchorX": {
+        "value": 18.562608,
+        "unit": "mm"
+      },
+      "AnchorY": {
+        "value": -18.660208,
+        "unit": "mm"
+      },
+      "NominalYaw": {
+        "value": -45.0,
+        "unit": "deg"
+      },
+      "RadialOffset": {
+        "value": 8.0,
+        "unit": "mm"
+      },
+      "TangentialOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "VerticalOffset": {
+        "value": 0.0,
+        "unit": "mm"
+      },
+      "YawTrim": {
+        "value": 0.0,
+        "unit": "deg"
+      },
+      "UpwardTilt": {
+        "value": 0.0,
+        "unit": "deg"
+      }
+    }
+  },
+  "PCB_to_base_link_4x4": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.032600000000000004
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "wheel_geometry": {
+    "rolling_radius_m": 0.025,
+    "tyre_width_m": 0.008,
+    "centre_separation_m": 0.06459999999999999,
+    "printed_wheel_radius_m": 0.022000003415098186,
+    "printed_wheel_total_axial_extent_m": 0.01,
+    "status": "STL geometry measured; tyre and mounting values provisional"
+  },
+  "sensors": [
+    {
+      "reference": "P6",
+      "frame": "sensor_p6",
+      "xyz_m": [
+        0.034195211,
+        -0.000238693,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "direction_unit_vector": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035,
+          0.0,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P7",
+      "frame": "sensor_p7",
+      "xyz_m": [
+        0.024514490249492378,
+        0.02375559924949238,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        0.7853981633974484
+      ],
+      "direction_unit_vector": [
+        0.7071067811865475,
+        0.7071067811865476,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035,
+          -3.552713678800501e-18,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P5",
+      "frame": "sensor_p5",
+      "xyz_m": [
+        5.624200000000178e-05,
+        0.034061801,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        1.5707963267948963
+      ],
+      "direction_unit_vector": [
+        2.220446049250313e-16,
+        1.0,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035000000000000035,
+          0.0,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P3",
+      "frame": "sensor_p3",
+      "xyz_m": [
+        -0.02404306824949238,
+        0.024072877249492378,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        2.356194490192345
+      ],
+      "direction_unit_vector": [
+        -0.7071067811865475,
+        0.7071067811865477,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035,
+          -3.552713678800501e-18,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P0",
+      "frame": "sensor_p0",
+      "xyz_m": [
+        -0.03403353900000001,
+        -1.622399999999902e-05,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        3.141592653589793
+      ],
+      "direction_unit_vector": [
+        -1.0,
+        1.2246467991473532e-16,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035000000000000035,
+          8.881784197001253e-19,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P1",
+      "frame": "sensor_p1",
+      "xyz_m": [
+        -0.024387440249492378,
+        -0.02389939924949238,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        -2.356194490192345
+      ],
+      "direction_unit_vector": [
+        -0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035,
+          5.3290705182007515e-18,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P2",
+      "frame": "sensor_p2",
+      "xyz_m": [
+        -9.625800000000177e-05,
+        -0.034370711,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        -1.5707963267948968
+      ],
+      "direction_unit_vector": [
+        -2.220446049250313e-16,
+        -1.0,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.0035,
+          8.881784197001253e-19,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    },
+    {
+      "reference": "P4",
+      "frame": "sensor_p4",
+      "xyz_m": [
+        0.024219462249492382,
+        -0.024317062249492382,
+        0.0334
+      ],
+      "rpy_rad": [
+        0.0,
+        -0.0,
+        -0.7853981633974485
+      ],
+      "direction_unit_vector": [
+        0.7071067811865475,
+        -0.7071067811865477,
+        0.0
+      ],
+      "optical_height_above_floor_m": 0.0584,
+      "collision": {
+        "type": "box",
+        "origin_m": [
+          -0.003500000000000007,
+          -3.552713678800501e-18,
+          1.3322676295501879e-18
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "size_m": [
+          0.007,
+          0.010199999999999999,
+          0.0058
+        ]
+      },
+      "measured_optical_centre_m": null
+    }
+  ],
+  "collision_model": {
+    "body": [
+      {
+        "name": "main_shell",
+        "type": "cylinder",
+        "origin_m": [
+          0,
+          0,
+          0.016327501726150516
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ],
+        "radius_m": 0.03614824597182615,
+        "length_m": 0.06995500326156616
+      },
+      {
+        "name": "Body_cover_usb",
+        "type": "box",
+        "origin_m": [
+          -0.03476099967956543,
+          -7.414436340332031e-05,
+          0.020029683303833007
+        ],
+        "rpy": [
+          1.5707963267948966,
+          -0.0,
+          1.5707963267948966
+        ],
+        "size_m": [
+          0.0175,
+          0.008700000762939454,
+          0.0026000022888183595
+        ]
+      },
+      {
+        "name": "PCB",
+        "type": "cylinder",
+        "origin_m": [
+          1.7763568394002505e-18,
+          0.0,
+          0.0334
+        ],
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "radius_m": 0.03313083368269968,
+        "length_m": 0.0016
+      },
+      {
+        "name": "CasterBallFront",
+        "radius_m": 0.002,
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "type": "sphere",
+        "origin_m": [
+          0.025,
+          0.0,
+          -0.023
+        ]
+      },
+      {
+        "name": "CasterHousingFront",
+        "radius_m": 0.0045000000000000005,
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "type": "cylinder",
+        "origin_m": [
+          0.025,
+          0.0,
+          -0.020825
+        ],
+        "length_m": 0.0043500000000000014
+      },
+      {
+        "name": "CasterBallRear",
+        "radius_m": 0.002,
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "type": "sphere",
+        "origin_m": [
+          -0.025,
+          0.0,
+          -0.023
+        ]
+      },
+      {
+        "name": "CasterHousingRear",
+        "radius_m": 0.0045000000000000005,
+        "rpy": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "type": "cylinder",
+        "origin_m": [
+          -0.025,
+          0.0,
+          -0.020825
+        ],
+        "length_m": 0.0043500000000000014
+      }
+    ],
+    "wheels": "Union of coaxial tyre and printed-wheel cylinders; wheel cutouts and gear teeth simplified.",
+    "sensor_housings": "Oriented box per fixed sensor link. Cosmetic lens overlays extend 0.12 mm beyond the housing and are omitted from collision.",
+    "limitations": "Conservative main-shell cylinder fills body concavities and wheel recesses. Do not enable adjacent chassis/wheel self-collision without a pair filter or refined geometry."
+  },
+  "dynamics_assumptions": {
+    "body_mass_kg": 0.1,
+    "each_wheel_mass_kg": 0.02,
+    "each_sensor_mass_kg": 0.00023,
+    "total_mass_kg": 0.14184,
+    "body_inertia": "Bounding-box approximation about the body mesh bounding-box centre",
+    "wheel_inertia": "Solid-cylinder estimate about axle Y",
+    "sensor_inertia": "Solid-box estimate about housing centre",
+    "wheel_joint_effort_limit_Nm": 0.1,
+    "wheel_joint_velocity_limit_rad_s": 20,
+    "measured": false,
+    "note": "Estimated masses and inertias require calibration. Static PCB and caster proxies are lumped into body mass."
+  },
+  "physical_measurements_pending": {
+    "PCB_mounting_transform": null,
+    "optical_centres": null,
+    "sensor_beam_directions": null,
+    "tyre_dimensions": null,
+    "wheel_centre_separation": null,
+    "full_physical_envelope": null
+  },
+  "meshes": {
+    "body": {
+      "vertices": 17884,
+      "triangles": 35880,
+      "min_m": [
+        -0.036061000823974614,
+        -0.03332099914550781,
+        -0.025
+      ],
+      "max_m": [
+        0.03332099914550781,
+        0.03332099914550781,
+        0.051305003356933596
+      ]
+    },
+    "wheel": {
+      "vertices": 13724,
+      "triangles": 27448,
+      "min_m": [
+        -0.025,
+        -0.024992229550020412,
+        -0.005
+      ],
+      "max_m": [
+        0.025,
+        0.024992229550020405,
+        0.005
+      ]
+    },
+    "sensor_housing": {
+      "vertices": 512,
+      "triangles": 1012,
+      "min_m": [
+        -0.007,
+        -0.0050999999999999995,
+        -0.0028999999999999985
+      ],
+      "max_m": [
+        0.00012000000000000027,
+        0.0050999999999999995,
+        0.002900000000000001
+      ]
+    }
+  },
+  "source": {
+    "assembly_file": "HeroProvisionalAssembly.FCStd",
+    "assembly_sha256": "80e1999d4aed7546bbb0a65664d268f8d0b9be6a6fbda73919a88c1155468c0c",
+    "coordinate_snapshot": "Read directly from saved FreeCAD document at export; not an older JSON snapshot."
+  },
+  "sensor_model_note": "Frames and housing geometry only. This package does not implement IR measurement response, field of view, noise or range limits."
+}
