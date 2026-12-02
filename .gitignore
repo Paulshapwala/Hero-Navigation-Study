@@ -11,5 +11,6 @@ __pycache__/
 /hero_common/
 /.vscode/
 
-# Regenerable exploratory per-ray dump
-/results/sensor-model/distance-sweep-256/per-ray.csv
+# Local reference material and generated test outputs
+/DDR/
+/results/
