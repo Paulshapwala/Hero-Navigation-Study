@@ -1,10 +1,26 @@
 # HeRo Navigation Study
 
-Investigate how obstacle density affects goal-directed navigation by a simulated HeRo robot using one fixed Bug2-style controller. Planned duration: 3–4 weeks, starting 3 November 2026.
+**How does obstacle density affect a mobile robot’s ability to reach a goal?**
 
-## Current status
+I’m building a single-robot simulation in Genesis to investigate this question with HeRo, a low-cost differential-drive robot. The planned experiments will vary obstacle density while keeping the same Bug2-style navigation controller across trials.
 
-Genesis runs on CPU. The provisional assembled URDF and all eight sensor frames load successfully. Initial sensor baseline hero-ir-v1-cosine-20261201 now produces eight relative signals from live Genesis collision geometry using CPU optical ray queries. All 32 analytic-agreement integration checks passed. A separate differential-drive test now commands the wheel joints of a free robot with gravity and floor contact. Its motor, friction and caster settings are provisional; collision scoring, boundary following and Bug2 remain unimplemented. No scored experiments have been run.
+## What works today
+
+The [combined driving and sensing demo](simulations/README-drive-ir.md) shows HeRo approaching a wall while eight simulated infrared sensors read the surrounding geometry. The robot follows a fixed velocity command. It does not yet steer or stop in response to sensor readings.
+
+| Component | Progress |
+| --- | --- |
+| Robot model | The provisional URDF loads in Genesis on CPU with all eight sensor frames. |
+| Infrared sensing | Each sensor uses 256 rays to estimate a relative signal. All 32 integration checks passed against analytical predictions. These checks assess the simulation model, not physical sensor accuracy. |
+| Differential drive | Straight, turning and curved motion tests record actual and ideal trajectories. Motor, friction and caster settings remain provisional. |
+
+## Research roadmap
+
+1. **Close the control loop.** Use sensor readings to update wheel commands and test how the robot responds to obstacles.
+2. **Implement navigation.** Add boundary following and goal seeking for a Bug2-style controller, then verify collision detection and scoring.
+3. **Run the study.** Compare navigation performance across environments with different obstacle densities. No scored trials have been run yet.
+
+My longer-term goal is to extend the simulation to multiple robots, study collective behaviours such as flocking and compare simulations with experiments on five physical HeRo robots.
 
 ## Setup
 
@@ -94,10 +110,6 @@ Generated integration checks remain local under `results/drive-ir/`.
 - `docs/`: local project notes and work log, intentionally excluded from Git.
 
 The local `DDR/` reference folder and upstream `hero_common/` checkout are also excluded. The demos use the included `hero-model/` package, so that checkout is not required to run them. See [third-party provenance](THIRD_PARTY.md) for source attribution.
-
-## Next milestone
-
-Integrate the frozen sensor baseline with mobile robot control, define controller/sensor update timing, and validate navigation behaviour before density trials.
 
 ## Sensor response model
 
