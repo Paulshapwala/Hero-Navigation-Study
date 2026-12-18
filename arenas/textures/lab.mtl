@@ -1,0 +1,12 @@
+newmtl floor
+Kd 1 1 1
+map_Kd floor.png
+
+newmtl panel
+Kd 1 1 1
+map_Kd panel.png
+
+newmtl cap
+Kd 1 1 1
+map_Kd cap.png
+
