@@ -28,9 +28,27 @@ Generated runs stay under `results/`, which Git ignores. Existing measurements a
 
 See [sensor options](testbed/sensors/README.md) to switch between the original optical model, a 20 cm HeRo approximation and an ideal adjustable range.
 
-## Current status
+## What works today
 
-Genesis runs on CPU. The provisional assembled URDF and all eight sensor frames load successfully. Initial sensor baseline hero-ir-v1-cosine-20261201 now produces eight relative signals from live Genesis collision geometry using CPU optical ray queries. All 32 analytic-agreement integration checks passed. A separate differential-drive test now commands the wheel joints of a free robot with gravity and floor contact. Its motor, friction and caster settings are provisional; collision scoring, boundary following and Bug2 remain unimplemented. No scored experiments have been run.
+The [combined driving and sensing demo](benchmarks/drive_ir/README.md) shows HeRo approaching a wall while eight simulated infrared sensors read the surrounding geometry. The robot follows a fixed velocity command. It does not yet steer or stop in response to sensor readings.
+
+| Component | Progress |
+| --- | --- |
+| Robot model | The provisional URDF loads in Genesis on CPU with all eight sensor frames. |
+| Infrared sensing | The legacy model uses 256 rays per sensor to estimate a relative signal. All 32 integration checks passed against analytical predictions. These checks assess the simulation model, not physical sensor accuracy. |
+| Differential drive | Straight, turning and curved motion tests record actual and ideal trajectories. Motor, friction and caster settings remain provisional. |
+
+## Original research roadmap · Obstacle density
+
+**How does obstacle density affect a mobile robot’s ability to reach a goal?**
+
+The original single-robot study will vary obstacle density while keeping the same Bug2-style navigation controller across trials.
+
+1. **Close the control loop.** Use sensor readings to update wheel commands and test how the robot responds to obstacles.
+2. **Implement navigation.** Add boundary following and goal seeking for a Bug2-style controller, then verify collision detection and scoring.
+3. **Run the study.** Compare navigation performance across environments with different obstacle densities. No scored trials have been run yet.
+
+My longer-term goal is to use the multi-robot testbed to study collective behaviours such as flocking and compare simulations with experiments on five physical HeRo robots.
 
 ## Setup
 
