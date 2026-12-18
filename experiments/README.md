@@ -1,4 +1,8 @@
-# Paper reproductions
+# Experiments
+
+- [Experiment 1 · Sensor range and room navigation in Arena 7](experiment_01/README.md) — proposed study
+
+## Paper reproductions
 
 Keep each paper in its own folder. To start a study, copy the template from the project root and use a short Python-compatible name.
 
@@ -11,7 +15,7 @@ The template runs headlessly and commands zero velocity. Replace the policy in `
 
 In the study README, record the paper citation, model or checkpoint source, observations, action units, timing, rewards, seeds, termination rules, metrics and any differences from the paper.
 
-## Shared interface
+### Shared interface
 
 `testbed.arena.build_arena` returns a settled scene. Matching indices in `robots`, `controls` and `banks` refer to the same robot. Each bank returns eight readings keyed by sensor name. Preserve the status when a relative signal is undefined. Avoid feeding simulator diagnostics to a policy unless the experiment explicitly uses them.
 

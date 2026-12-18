@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" role="img" aria-labelledby="title desc">
+<title id="title">Arena 7 and the proposed route</title>
+<desc id="desc">An example start is above and to the left of the passage. The robot enters, circles the inside of the room and exits through the same passage.</desc>
+<defs>
+<marker id="in" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#00796b" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="out" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#bc4a19" d="M0 0L6 3L0 6Z"/></marker>
+</defs>
+<rect width="760" height="490" rx="14" fill="#f3f6f7"/>
+<g transform="translate(246 245) scale(110 -110)" fill="white" stroke="#1e3948" stroke-width=".05">
+<rect x="-1.975" y="-1.975" width="3.95" height="3.95" rx=".17"/>
+<path fill="none" d="M-.275 .35V-.325H-1.375V-1.475H1.375V-.325H.275V.35"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path stroke="#00796b" stroke-dasharray="7 8" d="M110 110Q232 102 232 186" marker-end="url(#in)"/>
+<path stroke="#00796b" d="M232 200V305H120V384H373V305H259" marker-end="url(#in)"/>
+<path stroke="#00796b" d="M212 384H282" marker-end="url(#in)"/>
+<path stroke="#bc4a19" d="M259 294V169" marker-end="url(#out)"/>
+</g>
+<circle cx="99" cy="110" r="10" fill="#00796b"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#1e3948" font-size="15">
+<text x="79" y="82">Example start</text>
+<text x="294" y="240">Passage</text>
+<text x="246" y="350" text-anchor="middle" font-weight="bold">Room</text>
+<text x="495" y="92" font-size="25" font-weight="bold">Arena 7</text>
+<text x="495" y="120">4 m × 4 m</text>
+<path d="M495 181H536" stroke="#00796b" stroke-dasharray="7 6" stroke-width="4"/>
+<text x="548" y="186">Find the opening</text>
+<path d="M495 227H536" stroke="#00796b" stroke-width="4"/>
+<text x="548" y="232">Enter and lap</text>
+<path d="M495 273H536" stroke="#bc4a19" stroke-width="4"/>
+<text x="548" y="278">Exit and stop</text>
+<g font-size="14" fill="#476172">
+<text x="495" y="363">One possible route.</text>
+<text x="495" y="386">The robot must discover</text>
+<text x="495" y="407">its own way through.</text></g></g></svg>

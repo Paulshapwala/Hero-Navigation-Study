@@ -1,6 +1,8 @@
 # HeRo Navigation Study
 
-Use the shared Genesis testbed to evaluate navigation algorithms and reproduce published models. The original research question concerns how obstacle density affects Bug2 navigation. No scored trials have been run.
+Use the shared Genesis testbed to evaluate navigation algorithms and reproduce published models.
+
+[Experiment 1 · How far does HeRo need to see?](experiments/experiment_01/README.md) explores how sensor range affects a single robot’s ability to find, enter, circle and leave a room in Arena 7. The study is at the design stage.
 
 ## Start here
 
