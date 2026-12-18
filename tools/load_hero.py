@@ -14,7 +14,7 @@ def main():
     args = parser.parse_args()
     if args.steps is not None and args.steps < 1:
         parser.error('--steps must be positive')
-    model_dir = Path(__file__).resolve().parent / 'hero-model'
+    model_dir = Path(__file__).resolve().parents[1] / 'hero-model'
     config = json.loads((model_dir / 'sensors.json').read_text())
     spawn = config['frames']['nominal_spawn_base_link_xyz_m']
     sensor_names = ['sensor_' + name for name in

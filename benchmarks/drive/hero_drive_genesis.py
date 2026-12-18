@@ -8,71 +8,9 @@ from pathlib import Path
 import sys
 from datetime import datetime
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "controllers"))
-from ddr_controller import DDRController, wheel_speeds
-
-
-def pose(robot):
-    position = robot.get_pos().detach().cpu().numpy().reshape(3)
-    qw, qx, qy, qz = robot.get_quat().detach().cpu().numpy().reshape(4)
-    yaw = math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy*qy + qz*qz))
-    values = [float(x) for x in position] + [yaw]
-    if not all(math.isfinite(x) for x in values):
-        raise RuntimeError("Robot pose became non-finite.")
-    return values
-
-
-def ideal_pose(start, v, w, time):
-    x, y, _, yaw = start
-    if abs(w) < 1e-10:
-        return x + v*time*math.cos(yaw), y + v*time*math.sin(yaw), yaw + w*time
-    return (x + v/w*(math.sin(yaw+w*time)-math.sin(yaw)),
-            y - v/w*(math.cos(yaw+w*time)-math.cos(yaw)), yaw+w*time)
-
-
-def build_scene(config, headless=False, retain_sensor_links=False, obstacles=()):
-    """Build the same provisional driving physics for demos and sweeps."""
-    radius = config["wheel_geometry"]["rolling_radius_m"]
-    separation = config["wheel_geometry"]["centre_separation_m"]
-    import genesis as gs
-
-    dt = 0.01
-    gs.init(backend=gs.cpu, logging_level="warning")
-    scene = gs.Scene(
-        sim_options=gs.options.SimOptions(dt=dt, substeps=4, gravity=(0, 0, -9.81)),
-        rigid_options=gs.options.RigidOptions(enable_self_collision=False),
-        viewer_options=gs.options.ViewerOptions(
-            camera_pos=(0.45, -0.55, 0.40), camera_lookat=(0.08, 0, 0.03),
-            camera_fov=45, refresh_rate=60),
-        show_viewer=not headless,
-    )
-    scene.add_entity(gs.morphs.Plane(), material=gs.materials.Rigid(friction=0.02))
-    spawn = list(config["frames"]["nominal_spawn_base_link_xyz_m"])
-    spawn[2] += 0.001  # Settle the wheels onto the floor before measuring motion.
-    retained = [s["frame"] for s in config["sensors"]] if retain_sensor_links else []
-    robot = scene.add_entity(
-        gs.morphs.URDF(file=str(ROOT / "hero-model" / "hero.urdf"),
-                       pos=tuple(spawn), fixed=False, merge_fixed_links=True, default_armature=0.0,
-                       links_to_keep=retained),
-        material=gs.materials.Rigid(friction=0.8),
-    )
-    for obstacle in obstacles:
-        scene.add_entity(
-            gs.morphs.Box(size=obstacle["size"], pos=obstacle["pos"], fixed=True),
-            material=gs.materials.Rigid(friction=0.8),
-            surface=gs.surfaces.Default(color=obstacle.get("color", (0.25, 0.6, 0.85))),
-        )
-    scene.build()
-    controller = DDRController(robot, radius, separation)
-    # Fixed caster proxies cannot roll independently: approximate freely rolling
-    # supports with low sliding friction. Wheel-ground friction stays at 0.8.
-    robot.get_link("base_link").set_friction(0.02)
-    robot.set_dofs_kv([0.01, 0.01], dofs_idx_local=controller.wheel_dofs)
-    torque = config["dynamics_assumptions"]["wheel_joint_effort_limit_Nm"]
-    robot.set_dofs_force_range([-torque, -torque], [torque, torque],
-                              dofs_idx_local=controller.wheel_dofs)
-    return scene, robot, controller, dt
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from testbed.physics import ROOT, build_scene, ideal_pose, pose
+from testbed.differential_drive import wheel_speeds
 
 
 def main():
@@ -81,6 +19,7 @@ def main():
     parser.add_argument("--w", "--omega", dest="w", type=float, default=0.0,
                         help="Yaw rate (rad/s), positive turns left")
     parser.add_argument("--duration", type=float, default=5.0, help="Command duration (seconds)")
+    parser.add_argument("--physics-profile", choices=["study", "official"], default="study")
     parser.add_argument("--headless", action="store_true", help="Run without a viewer")
     parser.add_argument("--output-dir", type=Path, help="Destination for trajectory.csv and report.json")
     args = parser.parse_args()
@@ -94,7 +33,7 @@ def main():
     if max(abs(x) for x in targets) > speed_limit:
         parser.error(f"Command exceeds the URDF wheel speed limit of {speed_limit} rad/s")
 
-    scene, robot, controller, dt = build_scene(config, args.headless)
+    scene, robot, controller, dt = build_scene(config, args.headless, physics_profile=args.physics_profile)
     controller.stop()
     for _ in range(50):
         scene.step()
@@ -147,11 +86,7 @@ def main():
         "wheel_targets_rad_s": targets, "start_pose_xyz_yaw": start,
         "duration_s": len(rows)*dt, "interrupted": interrupted,
         "pose_after_braking_xyz_yaw": stopped_pose,
-        "settings": {"dt_s": dt, "substeps": 4, "wheel_radius_m": radius,
-                     "wheel_separation_m": separation, "wheel_friction": 0.8, "floor_friction": 0.02,
-                     "base_and_fixed_caster_friction": 0.02, "velocity_gain": 0.01,
-                     "torque_limit_Nm": config["dynamics_assumptions"]["wheel_joint_effort_limit_Nm"],
-                     "default_armature": 0.0},
+        "settings": dict(controller.physics_settings, wheel_radius_m=radius, wheel_separation_m=separation),
         "limitations": "Provisional geometry, inertias, friction and motor gains; "
                        "fixed caster proxies use low friction. IR sensing and navigation are not active.",
     }

@@ -9,7 +9,9 @@ import math
 from pathlib import Path
 import sys
 
-from hero_drive_genesis import ROOT, build_scene, pose, wheel_speeds
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from testbed.physics import ROOT, build_scene, pose
+from testbed.differential_drive import wheel_speeds
 
 sys.path.insert(0, str(ROOT / "sensor model"))
 from genesis_ir import GenesisIRBank
@@ -54,6 +56,7 @@ def main():
     parser.add_argument("--duration", type=float, default=5.0, help="Command duration in simulation seconds")
     parser.add_argument("--wall-x", type=float, default=0.20, help="Wall front-face world x (m)")
     parser.add_argument("--empty", action="store_true", help="Omit the wall")
+    parser.add_argument("--physics-profile", choices=["study", "official"], default="study")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--show-rays", action="store_true", help="Draw a moving subset of rays at 10 Hz")
     parser.add_argument("--plot", action="store_true", help="Also save trajectory and sensor plots")
@@ -72,7 +75,7 @@ def main():
     if max(abs(x) for x in targets) > limit:
         parser.error(f"Command exceeds the configured {limit:g} rad/s wheel limit")
     obstacles = [] if args.empty else [dict(size=(0.01, 0.20, 0.10), pos=(args.wall_x+0.005, 0, 0.05))]
-    scene, robot, controller, dt = build_scene(config, args.headless, retain_sensor_links=True, obstacles=obstacles)
+    scene, robot, controller, dt = build_scene(config, args.headless, retain_sensor_links=True, obstacles=obstacles, physics_profile=args.physics_profile)
     bank = GenesisIRBank(scene, robot, config)
     references = [name for name, _ in bank.sensors]
     controller.stop()
@@ -161,11 +164,7 @@ def main():
                   command_end_pose_xyz_yaw=command_end, final_pose_xyz_yaw=pose(robot),
                   sensor_count=len(references), rays_per_sensor=256, sensor_sampling_hz=1/dt,
                   physics_timestep_s=dt, wall_front_x_m=None if args.empty else args.wall_x,
-                  physics_settings=dict(substeps=4, gravity_m_s2=[0, 0, -9.81], wheel_friction=0.8,
-                                        floor_friction=0.02, base_and_fixed_caster_friction=0.02,
-                                        velocity_gain=0.01, default_armature=0.0,
-                                        torque_limit_Nm=config["dynamics_assumptions"]["wheel_joint_effort_limit_Nm"],
-                                        self_collision=False),
+                  physics_settings=controller.physics_settings,
                   maximum_supported_ray_distance_mm=float(bank.model.knots[-1]),
                   optical_self_exclusion="Only this robot is excluded from IR queries; physics collisions remain active.",
                   wall_distance_definition="Shortest 3D distance from the actual sensor optical midpoint to the finite wall front-face rectangle; diagnostic ground truth only.",

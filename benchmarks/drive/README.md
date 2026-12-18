@@ -4,20 +4,20 @@ From the project root, with `hero-nav` activated:
 
 ```bash
 # Straight: 2 cm/s for 5 seconds
-python simulations/hero_drive_genesis.py --v 0.02 --w 0 --duration 5
+python benchmarks/drive/hero_drive_genesis.py --v 0.02 --w 0 --duration 5
 
 # Turn in place: positive w turns left
-python simulations/hero_drive_genesis.py --v 0 --w 0.5 --duration 5
+python benchmarks/drive/hero_drive_genesis.py --v 0 --w 0.5 --duration 5
 
 # Follow a curve
-python simulations/hero_drive_genesis.py --v 0.02 --w 0.5 --duration 5
+python benchmarks/drive/hero_drive_genesis.py --v 0.02 --w 0.5 --duration 5
 
 # Run without a viewer
-python simulations/hero_drive_genesis.py --headless --v 0.02 --w 0 --duration 2
+python benchmarks/drive/hero_drive_genesis.py --headless --v 0.02 --w 0 --duration 2
 ```
 
 `v` is forward speed in m/s and `w` is yaw rate in rad/s, not a heading.
-The script imports `controllers/ddr_controller.py`, converts these inputs
+The script imports `testbed/differential_drive.py`, converts these inputs
 to wheel angular speeds and commands Genesis's wheel velocity controllers.
 Gravity, motor forces and floor contact produce the actual motion.
 The command runs for the specified simulation time, then commands zero wheel
@@ -54,7 +54,7 @@ masses/inertias require validation before navigation experiments.
 
 ```bash
 uv pip install matplotlib
-python simulations/hero_drive_sweep.py
+python benchmarks/drive/hero_drive_sweep.py
 ```
 
 Runs 17 ten-second cases using the same scene builder and unchanged physics.
@@ -71,6 +71,34 @@ Plots can be regenerated without simulation using `--plot-only RESULT_FOLDER`.
 
 ## Combined driving and sensing
 
-See [the combined simulation guide](README-drive-ir.md) for
+See [the combined simulation guide](../drive_ir/README.md) for
 `hero_drive_ir_genesis.py`, which attaches all eight frozen IR models to
 the moving robot and adds a physical wall.
+
+## Optional official physics settings
+
+The default remains `--physics-profile study`. To test the numeric settings
+from the official HeRo Genesis loader (inspected revision `6b4363a`):
+
+```bash
+python benchmarks/drive/hero_drive_genesis.py --physics-profile official --v 0.05 --w 0
+python benchmarks/drive_ir/hero_drive_ir_genesis.py --physics-profile official --show-rays
+python benchmarks/drive/hero_drive_sweep.py --physics-profile official
+```
+
+The official profile uses 10 substeps, velocity gain 6, a 0.04 N m torque cap,
+0.001 kg m² joint armature, wheel friction 1.0, other-link friction 0.06,
+50 solver iterations and the Genesis default floor material. The measured
+floor coefficient is recorded in reports (1.0 with Genesis 1.5.0).
+This changes numeric settings on our existing model, rather than importing
+their complete robot geometry or arena.
+
+The direct port gave poorer body-motion tracking in the 2 December tests.
+The fixed supports experienced high friction from the default floor; a
+floor-only follow-up substantially recovered motion. Settings are therefore
+not interchangeable without checking contact geometry. Generated comparisons
+remain local under `results/ddr/official-settings-comparison/`.
+
+```bash
+python benchmarks/drive/compare_drive_profiles.py results/ddr/official-settings-comparison
+```

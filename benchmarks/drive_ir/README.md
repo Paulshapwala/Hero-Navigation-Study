@@ -4,19 +4,19 @@ From the project root with `hero-nav` activated:
 
 ```bash
 # Moving robot, all eight sensors, and a physical wall
-python simulations/hero_drive_ir_genesis.py
+python benchmarks/drive_ir/hero_drive_ir_genesis.py
 
 # Add a moving, sparse visualization of the sensor rays
-python simulations/hero_drive_ir_genesis.py --show-rays
+python benchmarks/drive_ir/hero_drive_ir_genesis.py --show-rays
 
 # Choose forward speed and yaw rate explicitly
-python simulations/hero_drive_ir_genesis.py --v 0.10 --w 0 --duration 5
+python benchmarks/drive_ir/hero_drive_ir_genesis.py --v 0.10 --w 0 --duration 5
 
 # Empty-space motion and sensing
-python simulations/hero_drive_ir_genesis.py --empty --v 0.05 --w 0.5 --duration 3
+python benchmarks/drive_ir/hero_drive_ir_genesis.py --empty --v 0.05 --w 0.5 --duration 3
 
 # Save a plot without opening a viewer (requires matplotlib)
-python simulations/hero_drive_ir_genesis.py --headless --plot
+python benchmarks/drive_ir/hero_drive_ir_genesis.py --headless --plot
 ```
 
 `v` is m/s and `w` is rad/s. The intended forward-speed range is 0.05–0.25
@@ -31,7 +31,7 @@ commanding forward motion when the wall physically blocks it. This is a
 constant-command integration bench; readings do not yet alter the command.
 It is not an obstacle-avoidance or Bug2 controller.
 
-The scene reuses `hero_drive_genesis.build_scene`, with the existing gravity,
+The scene reuses `testbed.physics.build_scene`, with the existing gravity,
 motor, friction and caster approximations. It keeps all eight fixed sensor
 links so their world positions and directions follow the moving robot. The
 frozen `hero-ir-v1-cosine-20261201` model and its calibration files are reused
@@ -74,7 +74,7 @@ scoring or navigation algorithm is introduced by this integration.
 ## Plot against actual wall distance
 
 ```bash
-python simulations/plot_ir_outputs.py RESULT_FOLDER --distance
+python benchmarks/drive_ir/plot_ir_outputs.py RESULT_FOLDER --distance
 ```
 
 This requires a run made with optical-centre logging enabled. Distance is

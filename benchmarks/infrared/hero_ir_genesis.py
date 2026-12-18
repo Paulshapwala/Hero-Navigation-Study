@@ -14,7 +14,7 @@ import numpy as np
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--project-dir',type=Path,default=Path(__file__).resolve().parent)
+    p.add_argument('--project-dir',type=Path,default=Path(__file__).resolve().parents[2])
     p.add_argument('--headless',action='store_true')
     p.add_argument('--validate',action='store_true')
     p.add_argument('--steps',type=int,default=100)

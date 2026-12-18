@@ -35,7 +35,7 @@ def box_hits(origin,rays,centre,R,size):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--project-dir',type=Path,default=Path(__file__).resolve().parent)
+    p.add_argument('--project-dir',type=Path,default=Path(__file__).resolve().parents[2])
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--viewer',action='store_true',help='Show the box sweeps and hold the final scene.')
     args=p.parse_args()

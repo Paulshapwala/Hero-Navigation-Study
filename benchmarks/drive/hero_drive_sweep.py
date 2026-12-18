@@ -9,7 +9,9 @@ import hashlib
 import math
 from pathlib import Path
 
-from hero_drive_genesis import ROOT, build_scene, ideal_pose, pose
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from testbed.physics import ROOT, build_scene, ideal_pose, pose
 
 
 def write_csv(path, rows):
@@ -153,6 +155,7 @@ def plot_results(results, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--physics-profile", choices=["study", "official"], default="study")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--plot-only", type=Path, help="Regenerate plots from an existing result folder")
     args = parser.parse_args()
@@ -161,7 +164,7 @@ def main():
         plot_results(data["trials"], args.plot_only)
         return
     import matplotlib  # Check plotting dependency before running physics.
-    output = args.output_dir or ROOT / "results" / "ddr" / ("speed-sweep-"+datetime.now().strftime("%Y%m%d-%H%M%S"))
+    output = args.output_dir or ROOT / "results" / "ddr" / ("speed-sweep-"+args.physics_profile+"-"+datetime.now().strftime("%Y%m%d-%H%M%S"))
     output.mkdir(parents=True, exist_ok=True)
     config = json.loads((ROOT / "hero-model" / "sensors.json").read_text())
     radius = config["wheel_geometry"]["rolling_radius_m"]
@@ -175,7 +178,7 @@ def main():
     cases += [(0.0, w) for w in (0.1, 0.5, 1.0, 2.0, 4.0, hardware_derived_w, w_limit)]
     # Include curved motion to check whether pure-motion results generalize.
     cases += [(0.01, 0.5), (0.1, 0.5), (0.25, 0.5)]
-    scene, robot, controller, dt = build_scene(config, headless=True)
+    scene, robot, controller, dt = build_scene(config, headless=True, physics_profile=args.physics_profile)
     results = []
     for index, (v, w) in enumerate(cases):
         print(f"Trial {index+1}/{len(cases)}: v={v:.6g}, w={w:.6g}", flush=True)
@@ -186,7 +189,7 @@ def main():
         print(f"  measured v={result['v_measured_m_s']:.6f}, w={result['w_measured_rad_s']:.6f}; "
               f"max tilt={result['max_tilt_deg']:.2f} deg", flush=True)
     metadata = dict(
-        genesis_version=version("genesis-world"), trials=results,
+        genesis_version=version("genesis-world"), physics_profile=args.physics_profile, trials=results,
         protocol="17 trials, 10 seconds each; reset scene and settle for 0.5 seconds before each; "
                  "mean rates from final 5 seconds. No physics settings changed. One run per command.",
         published_linear_speed_m_s=published_v,
@@ -196,16 +199,12 @@ def main():
         angular_rate_from_published_speed_and_model_track_rad_s=hardware_derived_w,
         limits_note="Derived limits assume ideal no-slip rolling and both wheels at opposite maximum speeds "
                     "for rotation. Angular values are not measured or published hardware limits.",
-        physics_source="simulations/hero_drive_genesis.py:build_scene",
-        physics_settings=dict(gravity_m_s2=[0,0,-9.81], dt_s=dt, substeps=4,
-                              wheel_friction=0.8, floor_friction=0.02,
-                              base_and_fixed_caster_friction=0.02, velocity_gain=0.01,
-                              torque_limit_Nm=0.1, default_armature=0.0,
-                              self_collision=False, geometry=config["wheel_geometry"],
+        physics_source="testbed/physics.py:build_scene",
+        physics_settings=dict(controller.physics_settings, geometry=config["wheel_geometry"],
                               dynamics=config["dynamics_assumptions"]),
         source_sha256={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                       for p in (ROOT/"simulations/hero_drive_genesis.py",
-                                 ROOT/"controllers/ddr_controller.py", ROOT/"hero-model/hero.urdf")},
+                       for p in (ROOT/"testbed/physics.py",
+                                 ROOT/"testbed/differential_drive.py", ROOT/"hero-model/hero.urdf")},
     )
     (output / "report.json").write_text(json.dumps(metadata, indent=2)+"\n")
     plot_results(results, output)
