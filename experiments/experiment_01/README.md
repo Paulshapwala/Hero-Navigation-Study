@@ -1,53 +1,34 @@
-# Experiment 1 · How far does HeRo need to see?
+# Experiment 1 · Can HeRo learn to explore Arena 7?
 
-**Can one HeRo robot find a room, enter it, complete a lap and leave? How does its chance of success change when its sensors can see farther?**
+I’m developing a reinforcement learning algorithm for one simulated HeRo robot to explore Arena 7. This is my first hands-on project with reinforcement learning. I’m curious how far it can get with eight proximity sensors, two wheels and no map.
 
-This is a proposed experiment. Training and scored trials have yet to begin.
+**If I place HeRo somewhere outside the room, can it learn to find its way in, make a lap and come back out?**
 
-## The task
+![Arena 7 from above. An example route starts outside, goes through the narrow passage, follows the inside walls and returns through the same passage.](arena-7.svg)
 
-Place one robot at a random clear spot outside the room in Arena 7. Start it facing a random direction. The robot has no map and no coordinates for the entrance. It controls the speed of its left and right wheels.
+## What I’d like HeRo to learn
 
-![Arena 7 from above. The robot starts outside the room. A passage leads through the middle of the upper wall. A proposed lap follows the inner walls and returns to the passage.](arena-7.svg)
+1. Explore from different starting positions and directions without getting stuck.
+2. Find the opening between the two short walls and drive into the room.
+3. Make a full lap around the inside of the room, as shown in the sketch.
+4. Find the passage again, leave the room and stop outside.
 
-A successful run has four steps.
+The sketch shows one possible route. I want HeRo to discover its own way through, so I won’t give it the entrance coordinates or a list of turns.
 
-1. Find the opening between the two short walls.
-2. Drive through the passage and into the room.
-3. Make one full lap, passing all four inside corners in order, clockwise or anticlockwise.
-4. Return through the passage and stop fully outside.
+## How I’ll start
 
-**Working assumption.** The diagram shows a lap inside the room. An exterior lap would require a different sequence because the robot would have to leave the room before starting that lap. Confirm the intended route before assigning rewards.
+My first goal is simple. Can HeRo learn to turn away from a wall and keep exploring? The robot will choose how fast to turn each wheel, see what happens and receive feedback through a reward. Over many attempts, I’ll see which behaviours that reward encourages.
 
-## Why sensor range matters
+Then I’ll try the doorway. The sensors might give similar readings at the doorway on two different visits. On the first visit it needs to go in. After a lap it needs to come out. I’m curious whether it will need memory to tell those situations apart.
 
-The entrance passage is 50 cm wide. When HeRo is centred and facing straight down it, each side sensor is about 21.6 cm from the nearest wall. A sensor with a 20 cm range misses both side walls. A 25 cm sensor can detect them. That small change could help the robot distinguish the passage from open space.
+I’ll borrow ideas from robotics papers, credit the authors and keep notes on what I tried, what went wrong and what helped. I’d like to try teaching the whole task at once and teaching smaller skills separately. If HeRo struggles to find the opening, changing how far its sensors can see is one idea to explore.
 
-The robot also needs to remember what it has done. At the same doorway it might need to start a lap on one visit and leave on the next.
-
-## What we will compare
-
-We will train the robot by rewarding progress through the task. We plan to try two approaches.
-
-- **A · One learned strategy** chooses wheel speeds for the whole mission.
-- **B · Separate learned skills** handle finding the entrance, making the lap and leaving. A coordinator chooses which skill to use.
-
-For each approach, try sensor ranges of **25, 50, 100, 150, 200, 250, 300 and 500 mm**. Train a fresh model for each range. Use the same eight sensor directions, robot, arena, training budget and set of unseen starting positions and headings for every comparison.
-
-Use the adjustable ideal sensor for this comparison. Feed the robot distances in the same units at every range, with a separate indication for no detection. This keeps the scale of a reading fixed as the cutoff changes. The 200 mm setting is a comparison point for the nominal HeRo range. The longer ranges are simulated alternatives.
-
-## How we will judge success
-
-The main measure is **the percentage of attempts that finish all four steps in order within the time limit**. Also record collisions, travel distance, completion time for successful runs and training steps. Repeat training with different random seeds to check whether results are consistent.
-
-The simulator can use the true robot position to check progress and score a run. Neither approach gets the map, true position, corner coordinates or completion flags as inputs. Before training, define the time limit, how close the robot must get to each corner and how long it must remain stopped.
-
-## Inspect the arena
+## Try the arena
 
 From the project root with the environment activated, run
 
 ```bash
-python testbed/load-robots.py --arena 7 --robots 1 --sensor ideal --range-mm 200
+python testbed/load-robots.py --arena 7 --robots 1 --sensor hero
 ```
 
-This opens the existing stationary testbed at a preset starting point. The randomized starts and learning task are planned work. See the [sensor guide](../../testbed/sensors/README.md) for the available readings.
+This opens Arena 7 with one stationary robot and the [HeRo sensor model](../../testbed/sensors/README.md). The arena is ready. I haven’t trained the robot yet.

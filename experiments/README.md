@@ -1,6 +1,6 @@
 # Experiments
 
-- [Experiment 1 · Sensor range and room navigation in Arena 7](experiment_01/README.md) — proposed study
+- [Experiment 1 · Can HeRo learn to explore Arena 7?](experiment_01/README.md) — a first project in reinforcement learning
 
 ## Paper reproductions
 

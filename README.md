@@ -2,7 +2,7 @@
 
 Use the shared Genesis testbed to evaluate navigation algorithms and reproduce published models.
 
-[Experiment 1 · How far does HeRo need to see?](experiments/experiment_01/README.md) explores how sensor range affects a single robot’s ability to find, enter, circle and leave a room in Arena 7. The study is at the design stage.
+[Experiment 1 · Can HeRo learn to explore Arena 7?](experiments/experiment_01/README.md) is a hands-on introduction to reinforcement learning with one robot, eight proximity sensors and no map.
 
 ## Start here
 
